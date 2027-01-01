@@ -158,8 +158,9 @@ body.letter-mode .bg-sun { top: 30%; opacity: .8; }
   transform: translateY(0) rotate(-1.2deg);
   transition: transform .9s cubic-bezier(.2,.85,.25,1);
 }
-.peek-cats { display: flex; gap: 5px; }
-.peek-cats svg { width: 25px; height: 21px; display: block; }
+.peek-cats { display: flex; gap: 4px; }
+.kitty { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.peek-cats .kitty { width: 23px; height: 23px; display: block; object-fit: contain; }
 .peek-line { display: block; width: 74%; height: 2px; border-radius: 2px; opacity: .9;
   background: repeating-linear-gradient(90deg, #f29aa8 0 5px, transparent 5px 9px); }
 .peek-line.short { width: 48%; margin-right: 24%; }
@@ -200,7 +201,7 @@ body.letter-mode .bg-sun { top: 30%; opacity: .8; }
   transform: rotate(5deg); box-shadow: 0 2px 6px rgba(180,90,110,.16);
   transition: opacity .35s ease;
 }
-.env-stamp svg { width: 68%; height: auto; display: block; }
+.env-stamp .kitty { width: 76%; height: auto; display: block; filter: drop-shadow(0 1px 1.5px rgba(180,90,110,.28)); }
 .env-stamp b { font-size: 7.5px; letter-spacing: .18em; color: #d76a82; font-weight: 700; margin-top: 1px; }
 
 .env-flap {
@@ -281,10 +282,10 @@ body.letter-mode.is-open .paper { opacity: 1; transform: none; }
 
 .paper-head { text-align: center; margin-bottom: 6px; }
 .cats { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 3vw, 22px); margin-bottom: 4px; }
-.cats svg { width: clamp(46px, 11vw, 64px); height: auto; display: block; filter: drop-shadow(0 2px 0 rgba(120,90,90,.07)); }
-.cats svg:nth-child(1) { transform: rotate(-6deg); }
-.cats svg:nth-child(2) { transform: translateY(-4px) scale(1.06); }
-.cats svg:nth-child(3) { transform: scaleX(-1) rotate(-6deg); }
+.cats .kitty { width: clamp(50px, 12vw, 70px); height: auto; display: block; filter: drop-shadow(0 3px 3px rgba(160,100,110,.16)); }
+.cats .kitty:nth-child(1) { transform: rotate(-6deg); }
+.cats .kitty:nth-child(2) { transform: translateY(-4px) scale(1.06); }
+.cats .kitty:nth-child(3) { transform: scaleX(-1) rotate(-6deg); }
 .paper-date {
   margin: 0; padding: 0 clamp(20px, 5vw, 52px);
   font-family: var(--hand); font-size: 17px; letter-spacing: .14em; color: #b28a8a;
