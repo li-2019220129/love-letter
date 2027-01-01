@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>给小蛊同学的一封信 ♡ 小阳同学</title>
+  <meta name="description" content="很开心能在 2026 年的年末与你相识。有些话，写在了一封信里，等你亲手拆开。">
+  <meta name="theme-color" content="#ffd9e2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="给小蛊同学的一封信 ♡">
+  <meta property="og:description" content="2026 年末，小阳同学写下了一封信，等你亲手拆开。">
+  <meta property="og:image" content="https://li-2019220129.github.io/love-letter/assets/cover.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/MaShanZheng-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- ============ 背景层 ============ -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-sun"></div>
+    <div class="bg-blob blob-a"></div>
+    <div class="bg-blob blob-b"></div>
+    <div class="petals" id="petals"></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ 场景一：信封 ============ -->
+  <section class="intro" id="intro" aria-label="信封">
+    <div class="intro-head">
+      <p class="intro-kicker"><i></i>TO · 小蛊同学<i></i></p>
+      <h1 class="intro-title">有一封信，等了你很久</h1>
+    </div>
+
+    <div class="envelope-wrap">
+      <button class="envelope" id="envelope" type="button" aria-label="轻触拆开信封">
+        <span class="env-shadow"></span>
+        <span class="env-back"></span>
+
+        <!-- 从信封里探出的信纸 -->
+        <span class="env-peek">
+          <span class="peek-cats">
+            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+          </span>
+          <span class="peek-line"></span>
+          <span class="peek-line short"></span>
+          <span class="peek-line"></span>
+        </span>
+
+        <span class="env-front">
+          <span class="env-fold fold-l"></span>
+          <span class="env-fold fold-r"></span>
+          <span class="env-address">致 · 小蛊同学</span>
+          <span class="env-from">from 小阳同学</span>
+          <span class="env-stamp">
+            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+            <b>LOVE</b>
+          </span>
+        </span>
+
+        <span class="env-flap"><span class="flap-face"></span></span>
+
+        <span class="env-seal" id="seal">
+          <span class="seal-text">阳</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="intro-foot" id="introFoot">
+      <p class="intro-hint"><span class="tap-ring"></span>轻触信封 · 拆开这封信</p>
+      <p class="intro-sub">戴上耳机，会更好听一点 ♪</p>
+    </div>
+  </section>
+
+  <!-- ============ 场景二：信纸 ============ -->
+  <main class="letter-scene" id="letterScene" aria-hidden="true">
+    <article class="paper" id="paper">
+      <header class="paper-head">
+        <div class="cats" aria-hidden="true">
+          <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+          <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+          <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+        </div>
+        <p class="paper-date">2026 年 · 年末</p>
+      </header>
+
+      <div class="letter-lines" id="letterLines">
+        <p class="salute reveal">亲爱的小蛊同学：</p>
+        <p class="reveal indent">很开心能在 2026 年的年末与你相识。<br>大家都说，一段恋爱的开始，应该有一次正式的表白。<br>所以，此时此刻，我写下了这封信。</p>
+        <p class="reveal indent">其实，我一直都不是一个很勇敢的人。<br>就像余华说的：“我在感情上的愚钝就像一间门窗紧闭的屋子，虽然爱情的脚步在屋前走过来又走过去，我也听到了，可我总觉得那只是路过的脚步，是走向别人的脚步。”<br>所以，很多时候，我在感情里都是比较被动的。</p>
+        <p class="reveal indent">但遇见你之后，好像有些东西慢慢发生了变化。<br>我开始一点点被你吸引，就像我曾经说过的，你就像<span class="hl">小太阳</span>一样，总能温暖着我。你会在我嗓子不舒服的时候给我准备蜂蜜，会给我带各种好吃的，也会在去香港的时候，给我带一些我用得上的东西。</p>
+        <p class="reveal indent">这些都让我觉得，你是一个<span class="hl">善良、细心、又很温暖的女孩</span>。<br>于是，我觉得我该迈出这一步，我需要勇敢一次。或许我之前是个对于亲密关系很悲观的人，但是你的出现让我觉得，<span class="wave">或许可以试试</span>。</p>
+        <p class="reveal indent">所以，我希望有一个身份，能更多的去了解你、靠近你、认识你。</p>
+        <p class="reveal sign">小阳同学</p>
+      </div>
+
+      <div class="originals reveal" id="originals">
+        <p class="originals-title"><i></i>手写原稿<i></i></p>
+        <div class="originals-thumbs">
+          <button class="thumb" type="button" data-src="assets/originals/letter-1.jpg" data-caption="第一页 · 2026 年末">
+            <img src="assets/originals/letter-1.jpg" alt="手写信第一页" loading="lazy">
+            <span>第一页</span>
+          </button>
+          <button class="thumb" type="button" data-src="assets/originals/letter-2.jpg" data-caption="第二页 · 那么，你愿意吗？">
+            <img src="assets/originals/letter-2.jpg" alt="手写信第二页" loading="lazy">
+            <span>第二页</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="ask" id="ask">
+        <p class="ask-kicker">最后，只想问你一句</p>
+        <h2 class="ask-q">那么，你愿意<span class="nowrap">让我做你男朋友吗？</span></h2>
+        <div class="ask-btns" id="askBtns">
+          <button class="btn-yes" id="btnYes" type="button">愿意 <span>♡</span></button>
+          <button class="btn-no" id="btnNo" type="button">再想想…</button>
+        </div>
+        <p class="ask-note" id="askNote"></p>
+      </section>
+
+      <footer class="paper-foot">
+        <span>from 小阳同学</span><span>2026 · 冬</span>
+      </footer>
+    </article>
+  </main>
+
+  <!-- ============ 成功浮层 ============ -->
+  <div class="celebrate" id="celebrate" aria-hidden="true">
+    <div class="celebrate-inner">
+      <div class="celebrate-seal" id="celebrateSeal">♡</div>
+      <p class="celebrate-kicker">2026 年末 · 第一封信有了回音</p>
+      <h2 class="celebrate-title">小蛊同学，<br>以后请多指教。</h2>
+      <p class="celebrate-sub">从今天起 · 小阳同学 <b>♡</b> 小蛊同学</p>
+      <div class="celebrate-btns">
+        <button class="btn-ghost" id="replayBtn" type="button">再读一遍这封信</button>
+      </div>
+      <p class="celebrate-note">谢谢你，愿意成为我的女朋友。</p>
+    </div>
+  </div>
+
+  <!-- ============ 原稿灯箱 ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <figure>
+      <img id="lightboxImg" src="" alt="手写信原稿">
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+    <button class="lb-close" id="lightboxClose" type="button" aria-label="关闭">×</button>
+  </div>
+
+  <!-- 音乐开关 -->
+  <button class="music-btn" id="musicBtn" type="button" aria-label="播放/暂停音乐" title="音乐">
+    <span class="music-icon">♪</span>
+  </button>
+
+  <!-- 复用 SVG 素材 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="cat">
+        <!-- 耳朵 -->
+        <path d="M23 33 L17 9 L41 21 Z" fill="#fffdf8" stroke="#4a3b3b" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M77 33 L83 9 L59 21 Z" fill="#fffdf8" stroke="#4a3b3b" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- 头 -->
+        <ellipse cx="50" cy="47" rx="36" ry="30" fill="#fffdf8" stroke="#4a3b3b" stroke-width="2.6"/>
+        <!-- 蝴蝶结 -->
+        <path d="M27 22 C15 12 8 22 15 28 C9 34 22 38 28 28 Z" fill="#ffb3c6" stroke="#4a3b3b" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M29 22 C40 14 45 22 39 27 C44 33 32 36 28 28 Z" fill="#ffb3c6" stroke="#4a3b3b" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="28.5" cy="25" r="3.6" fill="#ffe3ea" stroke="#4a3b3b" stroke-width="2.2"/>
+        <!-- 眼睛 -->
+        <ellipse cx="36.5" cy="49" rx="3.8" ry="5.6" fill="#3b2b2b"/>
+        <ellipse cx="63.5" cy="49" rx="3.8" ry="5.6" fill="#3b2b2b"/>
+        <circle cx="37.8" cy="47" r="1.2" fill="#fff"/>
+        <circle cx="64.8" cy="47" r="1.2" fill="#fff"/>
+        <!-- 鼻子 -->
+        <ellipse cx="50" cy="57" rx="4.4" ry="3.1" fill="#f7c948" stroke="#4a3b3b" stroke-width="1.6"/>
+        <!-- 腮红 -->
+        <ellipse cx="27" cy="57" rx="4.5" ry="2.8" fill="#ffc2cf" opacity=".75"/>
+        <ellipse cx="73" cy="57" rx="4.5" ry="2.8" fill="#ffc2cf" opacity=".75"/>
+        <!-- 胡须 -->
+        <path d="M13 48 H25 M14 57 H25 M87 48 H75 M86 57 H75" fill="none" stroke="#4a3b3b" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
