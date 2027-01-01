@@ -422,6 +422,7 @@
     let mode = null;          // 'song' | 'box'
     let playing = false;
     let fadeId = 0;
+    let songStarted = false;  // 是否已从歌曲开头播过（暂停后继续时不再回到 0 秒）
 
     song.addEventListener('error', () => {
       songMissing = true;
@@ -457,7 +458,10 @@
       }
 
       mode = 'song';
-      try { song.currentTime = 0; } catch (err) { /* ignore */ }
+      if (!songStarted) {
+        songStarted = true;
+        try { song.currentTime = 0; } catch (err) { /* ignore */ }
+      }
       song.volume = 0.0001;
       let p = null;
       try { p = song.play(); } catch (err) { p = null; }
@@ -503,7 +507,15 @@
     // 一声清脆的“叮”，用于同意时
     function chime() { box.chime(); }
 
-    return { start, stop, toggle, chime, isPlaying: () => playing };
+    // “再读一遍这封信”：主题曲回到开头
+    function rewind() {
+      if (songMissing) return;
+      songStarted = true;
+      try { song.currentTime = 0; } catch (err) { /* ignore */ }
+      if (!playing) { try { song.pause(); } catch (err) { /* ignore */ } song.volume = 0.0001; }
+    }
+
+    return { start, stop, toggle, chime, rewind, isPlaying: () => playing };
   })();
 
   musicBtn.addEventListener('click', (e) => {
@@ -753,6 +765,7 @@
     intro.hidden = false;
     intro.classList.remove('leaving', 'opening');
     window.scrollTo(0, 0);
+    music.rewind();
     state = 'intro';
 
     setTimeout(() => { envelope.classList.remove('reset'); }, 80);
