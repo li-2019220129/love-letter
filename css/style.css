@@ -112,6 +112,31 @@ body.letter-mode .bg-sun { top: 30%; opacity: .8; }
   font-size: clamp(32px, 6.6vw, 54px); letter-spacing: .04em; color: var(--rose-dark);
   text-shadow: 0 2px 0 rgba(255,255,255,.75), 0 14px 34px rgba(200,80,104,.2);
 }
+/* 首页标题：我们俩的颜文字 */
+.intro-title.kaomoji {
+  display: inline-flex; align-items: center; justify-content: center; gap: .08em;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-weight: 500; letter-spacing: 0; white-space: nowrap;
+  font-size: clamp(30px, 6.2vw, 54px); color: #b8435f;
+  text-shadow: 0 2px 0 rgba(255,255,255,.8), 0 10px 26px rgba(200,80,104,.22);
+}
+.intro-title.kaomoji span { display: inline-block; }
+.intro-title.kaomoji span:last-child { transform: translateY(-.04em) rotate(3deg); }
+.intro-title.kaomoji b {
+  display: inline-block; margin: 0 .1em; color: #f0567a; font-weight: 400;
+  font-size: .92em; transform-origin: 50% 55%;
+  filter: drop-shadow(0 3px 6px rgba(240,86,122,.35));
+  animation: heartBeat 1.9s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.22); }
+  36% { transform: scale(1); }
+  54% { transform: scale(1.14); }
+  72% { transform: scale(1); }
+}
+@media (max-width: 380px) { .intro-title.kaomoji { font-size: 27px; } }
+@media (prefers-reduced-motion: reduce) { .intro-title.kaomoji b { animation: none; } }
 
 .envelope-wrap { position: relative; perspective: 1400px; margin: 4px 0 2px; animation: fadeUp 1.1s cubic-bezier(.2,.8,.2,1) .12s backwards; }
 .envelope-wrap::before {
