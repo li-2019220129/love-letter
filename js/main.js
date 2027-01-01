@@ -477,6 +477,7 @@
     if (state !== 'intro') return;
     state = 'opening';
 
+    intro.classList.add('opening');
     envelope.classList.add('opening');
     music.start();
 
@@ -656,7 +657,7 @@
     letterScene.setAttribute('aria-hidden', 'true');
 
     intro.hidden = false;
-    intro.classList.remove('leaving');
+    intro.classList.remove('leaving', 'opening');
     window.scrollTo(0, 0);
     state = 'intro';
 
