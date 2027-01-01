@@ -40,9 +40,9 @@
         <!-- 从信封里探出的信纸 -->
         <span class="env-peek">
           <span class="peek-cats">
-            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
-            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
-            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+            <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
+            <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
+            <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
           </span>
           <span class="peek-line"></span>
           <span class="peek-line short"></span>
@@ -55,7 +55,7 @@
           <span class="env-address">致 · 小盈同学</span>
           <span class="env-from">from 小阳同学</span>
           <span class="env-stamp">
-            <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+            <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
             <b>LOVE</b>
           </span>
         </span>
@@ -79,9 +79,9 @@
     <article class="paper" id="paper">
       <header class="paper-head">
         <div class="cats" aria-hidden="true">
-          <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
-          <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
-          <svg viewBox="0 0 100 84"><use href="#cat"/></svg>
+          <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
+          <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
+          <svg viewBox="0 0 100 84"><use href="#kitty"/></svg>
         </div>
         <p class="paper-date">2026 年 · 年末</p>
       </header>
@@ -157,28 +157,29 @@
   <!-- 复用 SVG 素材 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <g id="cat">
+      <g id="kitty">
         <!-- 耳朵 -->
-        <path d="M23 33 L17 9 L41 21 Z" fill="#fffdf8" stroke="#4a3b3b" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M77 33 L83 9 L59 21 Z" fill="#fffdf8" stroke="#4a3b3b" stroke-width="2.6" stroke-linejoin="round"/>
-        <!-- 头 -->
-        <ellipse cx="50" cy="47" rx="36" ry="30" fill="#fffdf8" stroke="#4a3b3b" stroke-width="2.6"/>
-        <!-- 蝴蝶结 -->
-        <path d="M27 22 C15 12 8 22 15 28 C9 34 22 38 28 28 Z" fill="#ffb3c6" stroke="#4a3b3b" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M29 22 C40 14 45 22 39 27 C44 33 32 36 28 28 Z" fill="#ffb3c6" stroke="#4a3b3b" stroke-width="2.4" stroke-linejoin="round"/>
-        <circle cx="28.5" cy="25" r="3.6" fill="#ffe3ea" stroke="#4a3b3b" stroke-width="2.2"/>
+        <path d="M19 34 Q15 12 20 8 Q35 14 45 22 Z" fill="#fff" stroke="#4a3b3b" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M81 34 Q85 12 80 8 Q65 14 55 22 Z" fill="#fff" stroke="#4a3b3b" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- 脸 -->
+        <ellipse cx="50" cy="48" rx="36" ry="29" fill="#fff" stroke="#4a3b3b" stroke-width="2.6"/>
         <!-- 眼睛 -->
-        <ellipse cx="36.5" cy="49" rx="3.8" ry="5.6" fill="#3b2b2b"/>
-        <ellipse cx="63.5" cy="49" rx="3.8" ry="5.6" fill="#3b2b2b"/>
-        <circle cx="37.8" cy="47" r="1.2" fill="#fff"/>
-        <circle cx="64.8" cy="47" r="1.2" fill="#fff"/>
-        <!-- 鼻子 -->
-        <ellipse cx="50" cy="57" rx="4.4" ry="3.1" fill="#f7c948" stroke="#4a3b3b" stroke-width="1.6"/>
+        <ellipse cx="36.5" cy="49" rx="3.9" ry="5.6" fill="#33282a"/>
+        <ellipse cx="63.5" cy="49" rx="3.9" ry="5.6" fill="#33282a"/>
+        <circle cx="37.7" cy="47" r="1.2" fill="#fff"/>
+        <circle cx="64.7" cy="47" r="1.2" fill="#fff"/>
+        <!-- 黄色小鼻子（没有嘴） -->
+        <ellipse cx="50" cy="56.5" rx="4.6" ry="3.2" fill="#f8c93e" stroke="#c98f1f" stroke-width="1.4"/>
         <!-- 腮红 -->
-        <ellipse cx="27" cy="57" rx="4.5" ry="2.8" fill="#ffc2cf" opacity=".75"/>
-        <ellipse cx="73" cy="57" rx="4.5" ry="2.8" fill="#ffc2cf" opacity=".75"/>
+        <ellipse cx="22" cy="57" rx="5" ry="3" fill="#ffc2cf" opacity=".7"/>
+        <ellipse cx="78" cy="57" rx="5" ry="3" fill="#ffc2cf" opacity=".7"/>
         <!-- 胡须 -->
-        <path d="M13 48 H25 M14 57 H25 M87 48 H75 M86 57 H75" fill="none" stroke="#4a3b3b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M22 44 L5 39 M21 52 L3 52 M22 60 L5 64 M78 44 L95 39 M79 52 L97 52 M78 60 L95 64"
+              fill="none" stroke="#4a3b3b" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 耳边红蝴蝶结 -->
+        <path d="M25 19 C16 12 9 15 10 23.5 C9 32 16 35 25 28.5 Z" fill="#ff5c7a" stroke="#4a3b3b" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M27 19 C36 12 43 15 42 23.5 C43 32 36 35 27 28.5 Z" fill="#ff5c7a" stroke="#4a3b3b" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="26" cy="23.8" r="3.7" fill="#ff8199" stroke="#4a3b3b" stroke-width="2.2"/>
       </g>
     </defs>
   </svg>
