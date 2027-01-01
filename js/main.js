@@ -282,107 +282,213 @@
   })();
 
   /* ============================================================
-     3. 八音盒（Web Audio 合成，无外部音频文件）
+     3. 背景音乐
+        主题曲：郭顶《我们俩》 → assets/music/womenlia.mp3（拆信时自动响起、循环）
+        若音频文件缺失，自动退回内置八音盒（Web Audio 合成），页面不会没声音
      ============================================================ */
   const music = (() => {
-    const STEP = 0.33;
-    const CHORDS = [
-      [261.63, 329.63, 392.00, 523.25], // C
-      [220.00, 261.63, 329.63, 440.00], // Am
-      [174.61, 220.00, 261.63, 349.23], // F
-      [196.00, 246.94, 293.66, 392.00]  // G
-    ];
-    const PATTERN = [0, 1, 2, 3, 2, 3, 1, 3];
-    let ctx = null, master = null, bus = null, delay = null;
-    let timer = null, nextBarTime = 0, barIndex = 0;
-    let playing = false;
+    const SONG_SRC = 'assets/music/womenlia.mp3';
+    const SONG_VOL = 0.72;
 
-    function init() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = 0.0001;
-      master.connect(ctx.destination);
+    /* ---- 3.1 八音盒（兜底，Web Audio 合成，无外部文件依赖） ---- */
+    const box = (() => {
+      const STEP = 0.33;
+      const CHORDS = [
+        [261.63, 329.63, 392.00, 523.25], // C
+        [220.00, 261.63, 329.63, 440.00], // Am
+        [174.61, 220.00, 261.63, 349.23], // F
+        [196.00, 246.94, 293.66, 392.00]  // G
+      ];
+      const PATTERN = [0, 1, 2, 3, 2, 3, 1, 3];
+      let ctx = null, master = null, bus = null, delay = null;
+      let timer = null, nextBarTime = 0, barIndex = 0;
+      let playing = false;
 
-      bus = ctx.createGain();
-      bus.gain.value = 0.55;
-      bus.connect(master);
-      // 一点回声，让八音盒更空灵
-      delay = ctx.createDelay(1.2);
-      delay.delayTime.value = 0.36;
-      const fb = ctx.createGain(); fb.gain.value = 0.26;
-      const wet = ctx.createGain(); wet.gain.value = 0.3;
-      bus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
-      return true;
-    }
+      function init() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0.0001;
+        master.connect(ctx.destination);
 
-    function note(freq, t, dur, gain) {
-      const t0 = Math.max(t, ctx.currentTime + 0.01);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(gain, t0 + 0.014);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      g.connect(bus);
-      [[1, 1, 'sine'], [2, 0.3, 'sine'], [3.01, 0.11, 'triangle']].forEach(([mult, amt, type]) => {
-        const o = ctx.createOscillator();
-        o.type = type;
-        o.frequency.value = freq * mult;
-        const og = ctx.createGain();
-        og.gain.value = amt;
-        o.connect(og); og.connect(g);
-        o.start(t0); o.stop(t0 + dur + 0.06);
-      });
-    }
+        bus = ctx.createGain();
+        bus.gain.value = 0.55;
+        bus.connect(master);
+        // 一点回声，让八音盒更空灵
+        delay = ctx.createDelay(1.2);
+        delay.delayTime.value = 0.36;
+        const fb = ctx.createGain(); fb.gain.value = 0.26;
+        const wet = ctx.createGain(); wet.gain.value = 0.3;
+        bus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
 
-    function scheduleBar(i, t) {
-      const chord = CHORDS[i];
-      PATTERN.forEach((idx, s) => {
-        note(chord[idx] * 2, t + s * STEP, 2.1, s === 0 ? 0.16 : 0.115);
-      });
-      note(chord[0], t, 3.0, 0.14);
-      note(chord[0], t + 4 * STEP, 2.8, 0.085);
-      note(chord[2], t + 6 * STEP, 2.4, 0.065);
-    }
-
-    function tick() {
-      if (!playing || !ctx) return;
-      while (nextBarTime < ctx.currentTime + 0.7) {
-        scheduleBar(barIndex, nextBarTime);
-        nextBarTime += PATTERN.length * STEP;
-        barIndex = (barIndex + 1) % CHORDS.length;
+        // 初始化即开始解码，避免 chime 在未播放时调度过晚
+        nextBarTime = ctx.currentTime;
+        return true;
       }
+
+      function note(freq, t, dur, gain) {
+        const t0 = Math.max(t, ctx.currentTime + 0.01);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(gain, t0 + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        g.connect(bus);
+        [[1, 1, 'sine'], [2, 0.3, 'sine'], [3.01, 0.11, 'triangle']].forEach(([mult, amt, type]) => {
+          const o = ctx.createOscillator();
+          o.type = type;
+          o.frequency.value = freq * mult;
+          const og = ctx.createGain();
+          og.gain.value = amt;
+          o.connect(og); og.connect(g);
+          o.start(t0); o.stop(t0 + dur + 0.06);
+        });
+      }
+
+      function scheduleBar(i, t) {
+        const chord = CHORDS[i];
+        PATTERN.forEach((idx, s) => {
+          note(chord[idx] * 2, t + s * STEP, 2.1, s === 0 ? 0.16 : 0.115);
+        });
+        note(chord[0], t, 3.0, 0.14);
+        note(chord[0], t + 4 * STEP, 2.8, 0.085);
+        note(chord[2], t + 6 * STEP, 2.4, 0.065);
+      }
+
+      function tick() {
+        if (!playing || !ctx) return;
+        while (nextBarTime < ctx.currentTime + 0.7) {
+          scheduleBar(barIndex, nextBarTime);
+          nextBarTime += PATTERN.length * STEP;
+          barIndex = (barIndex + 1) % CHORDS.length;
+        }
+      }
+
+      function start() {
+        if (playing) return;
+        try {
+          if (!ctx && !init()) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          playing = true;
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(0.62, now + 1.4);
+          nextBarTime = now + 0.25;
+          tick();
+          timer = setInterval(tick, 110);
+        } catch (err) {
+          playing = false;
+        }
+      }
+
+      function stop() {
+        if (!playing) return;
+        playing = false;
+        clearInterval(timer); timer = null;
+        try {
+          const now = ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+          master.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        } catch (err) { /* ignore */ }
+      }
+
+      // 一声清脆的“叮”，用于同意时（叠在主题曲上也听得到）
+      function chime() {
+        try {
+          if (!ctx && !init()) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          if (!playing) {
+            master.gain.cancelScheduledValues(now);
+            master.gain.setValueAtTime(0.0001, now);
+            master.gain.exponentialRampToValueAtTime(0.6, now + 0.1);
+          }
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, now + 0.08 + i * 0.09, 2.6, 0.2));
+        } catch (err) { /* ignore */ }
+      }
+
+      return { start, stop, chime, isPlaying: () => playing };
+    })();
+
+    /* ---- 3.2 主题曲播放器 ---- */
+    const song = new Audio();
+    song.preload = 'auto';
+    song.loop = true;
+    song.volume = 0.0001;
+    song.src = SONG_SRC;
+    let songMissing = false;
+    let mode = null;          // 'song' | 'box'
+    let playing = false;
+    let fadeId = 0;
+
+    song.addEventListener('error', () => {
+      songMissing = true;
+      if (playing && mode === 'song') {
+        mode = 'box';
+        box.start();
+      }
+    });
+
+    function fadeTo(target, ms, done) {
+      cancelAnimationFrame(fadeId);
+      const from = song.volume;
+      const t0 = performance.now();
+      function step(now) {
+        const k = Math.min(1, (now - t0) / ms);
+        const v = from + (target - from) * k;
+        song.volume = Math.max(0.0001, Math.min(1, v));
+        if (k < 1) fadeId = requestAnimationFrame(step);
+        else if (done) done();
+      }
+      fadeId = requestAnimationFrame(step);
     }
 
     function start() {
       if (playing) return;
-      try {
-        if (!ctx && !init()) return;
-        if (ctx.state === 'suspended') ctx.resume();
-        playing = true;
-        const now = ctx.currentTime;
-        master.gain.cancelScheduledValues(now);
-        master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(0.62, now + 1.4);
-        nextBarTime = now + 0.25;
-        tick();
-        timer = setInterval(tick, 110);
+      playing = true;
+
+      if (songMissing) {
+        mode = 'box';
+        box.start();
         setBtn(true);
-      } catch (err) {
-        playing = false;
+        return;
+      }
+
+      mode = 'song';
+      try { song.currentTime = 0; } catch (err) { /* ignore */ }
+      song.volume = 0.0001;
+      let p = null;
+      try { p = song.play(); } catch (err) { p = null; }
+
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (!playing || mode !== 'song') return;
+          fadeTo(SONG_VOL, 1400);
+          setBtn(true);
+        }).catch(() => {
+          if (!playing || mode !== 'song') return;
+          // 文件缺失 → 八音盒兜底；否则是被浏览器拦截，按钮复位
+          if (songMissing || song.error) { mode = 'box'; box.start(); setBtn(true); }
+          else { playing = false; setBtn(false); }
+        });
+      } else {
+        fadeTo(SONG_VOL, 1400);
+        setBtn(true);
       }
     }
 
     function stop() {
-      if (!timer) { playing = false; setBtn(false); return; }
+      if (!playing) return;
       playing = false;
-      clearInterval(timer); timer = null;
-      try {
-        const now = ctx.currentTime;
-        master.gain.cancelScheduledValues(now);
-        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-      } catch (err) { /* ignore */ }
+      if (mode === 'song') {
+        fadeTo(0.0001, 420, () => {
+          if (!playing && mode === 'song') { try { song.pause(); } catch (err) { /* ignore */ } }
+        });
+      } else if (mode === 'box') {
+        box.stop();
+      }
       setBtn(false);
     }
 
@@ -395,19 +501,7 @@
     function toggle() { playing ? stop() : start(); }
 
     // 一声清脆的“叮”，用于同意时
-    function chime() {
-      try {
-        if (!ctx && !init()) return;
-        if (ctx.state === 'suspended') ctx.resume();
-        const now = ctx.currentTime;
-        if (!playing) {
-          master.gain.cancelScheduledValues(now);
-          master.gain.setValueAtTime(0.0001, now);
-          master.gain.exponentialRampToValueAtTime(0.6, now + 0.1);
-        }
-        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, now + 0.08 + i * 0.09, 2.6, 0.2));
-      } catch (err) { /* ignore */ }
-    }
+    function chime() { box.chime(); }
 
     return { start, stop, toggle, chime, isPlaying: () => playing };
   })();
